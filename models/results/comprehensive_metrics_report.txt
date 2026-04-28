@@ -1,0 +1,129 @@
+================================================================================
+COMPREHENSIVE MODEL EVALUATION REPORT
+================================================================================
+
+Generated: 2026-01-17 19:24:24.872901
+Best Model: Random Forest
+Total Features: 49
+Test Samples: 561
+
+================================================================================
+MODEL COMPARISON
+================================================================================
+              Model  Accuracy  F1-Score  AUC-ROC
+Logistic Regression  0.618538  0.742788 0.681967
+      Random Forest  0.889483  0.941509 0.704197
+            XGBoost  0.882353  0.937381 0.631246
+           LightGBM  0.877005  0.934223 0.652820
+
+================================================================================
+DETAILED CLASSIFICATION REPORT - Random Forest
+================================================================================
+              precision    recall  f1-score   support
+
+      Active       0.00      0.00      0.00        61
+     Churned       0.89      1.00      0.94       500
+
+    accuracy                           0.89       561
+   macro avg       0.45      0.50      0.47       561
+weighted avg       0.79      0.89      0.84       561
+
+
+================================================================================
+CONFUSION MATRIX
+================================================================================
+
+                Predicted
+              Active  Churned
+Actual Active        0       61
+      Churned        1      499
+
+================================================================================
+CLASS DISTRIBUTION
+================================================================================
+
+Test Set:
+  Active:     61 (10.87%)
+  Churned:   500 (89.13%)
+
+================================================================================
+TOP 20 FEATURE IMPORTANCES
+================================================================================
+                 feature  importance
+  customer_lifetime_days    0.129046
+ avg_days_between_orders    0.102651
+         avg_order_value    0.099528
+           total_revenue    0.092089
+     order_hour_variance    0.069671
+ preferred_shopping_hour    0.064320
+       avg_review_length    0.062100
+  preferred_shopping_day    0.038204
+        avg_review_score    0.033027
+             total_items    0.030635
+        has_comment_rate    0.026670
+     avg_items_per_order    0.024575
+        min_review_score    0.024088
+      is_weekend_shopper    0.021586
+   order_month_diversity    0.021303
+      category_diversity    0.020714
+total_product_categories    0.019415
+preferred_category_count    0.016699
+                state_SP    0.012822
+                state_PR    0.012719
+
+================================================================================
+FEATURE LIST
+================================================================================
+  1. total_orders
+  2. total_revenue
+  3. avg_order_value
+  4. customer_lifetime_days
+  5. order_frequency
+  6. avg_days_between_orders
+  7. total_items
+  8. avg_items_per_order
+  9. avg_review_score
+ 10. min_review_score
+ 11. preferred_shopping_hour
+ 12. preferred_shopping_day
+ 13. is_weekend_shopper
+ 14. order_hour_variance
+ 15. order_month_diversity
+ 16. category_diversity
+ 17. avg_product_price
+ 18. price_range_preference
+ 19. total_product_categories
+ 20. preferred_category_count
+ 21. review_submission_rate
+ 22. has_comment_rate
+ 23. avg_review_length
+ 24. state_AL
+ 25. state_AM
+ 26. state_AP
+ 27. state_BA
+ 28. state_CE
+ 29. state_DF
+ 30. state_ES
+ 31. state_GO
+ 32. state_MA
+ 33. state_MG
+ 34. state_MS
+ 35. state_MT
+ 36. state_PA
+ 37. state_PB
+ 38. state_PE
+ 39. state_PI
+ 40. state_PR
+ 41. state_RJ
+ 42. state_RN
+ 43. state_RO
+ 44. state_RR
+ 45. state_RS
+ 46. state_SC
+ 47. state_SE
+ 48. state_SP
+ 49. state_TO
+
+================================================================================
+END OF REPORT
+================================================================================

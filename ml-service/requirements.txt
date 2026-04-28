@@ -1,0 +1,26 @@
+# Core ML framework
+torch>=2.0.0
+transformers>=4.30.0
+sentencepiece>=0.1.99
+accelerate>=0.20.3
+bitsandbytes>=0.41.1
+peft>=0.5.0
+trl>=0.7.1
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.2
+
+# Preprocessing
+emoji>=2.0.0
+textblob>=0.18.0
+
+# API frameworks
+flask==3.0.0
+flask-cors==4.0.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Data & ML utilities
+pandas==2.1.4
+scikit-learn==1.3.2
+joblib==1.3.2
+requests==2.31.0

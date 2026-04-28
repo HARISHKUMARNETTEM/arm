@@ -1,0 +1,52 @@
+Here is a complete and comprehensive overview of your project, breaking down the database tables, churn prediction mechanism, dataset manipulation, and NLP features based on my analysis of your codebase:
+
+1. Project Overview
+This project is an E-commerce Platform built with a microservices-inspired architecture. It features a TypeScript/Node.js backend (using MongoDB/Mongoose) and a Python Machine Learning service. The ML service is responsible for Natural Language Processing (review response generation) and Customer Churn Prediction, utilizing the Brazilian Olist e-commerce dataset.
+
+2. Database Tables (Mongoose Models)
+The database uses MongoDB. Here are the collections and their fields:
+
+Users (User.ts): Stores customer and authentication data.
+Fields: customer_id, customer_unique_id, customer_zip_code_prefix, customer_city, customer_state, email, password, createdAt, churn_risk_level, churn_confidence.
+Products (Product.ts): Stores product details.
+Fields: product_id, product_category_name, product_name_lenght, product_description_lenght, product_photos_qty, product_length_cm, product_height_cm, product_width_cm, price, description, imageUrl, stock.
+Orders (Order.ts): Stores order lifecycle and payment info.
+Fields: order_id, customer_id, order_status, order_purchase_timestamp, order_approved_at, order_delivered_carrier_date, order_delivered_customer_date, order_estimated_delivery_date, items (array containing product_id, seller_id, shipping_limit_date, price, freight_value, quantity), payment_type, payment_installments, payment_value, total_amount.
+Carts (Cart.ts): Manages shopping cart state.
+Fields: user_id, items (array containing product_id, quantity), updatedAt.
+Reviews (Review.ts): Stores user reviews and AI-generated responses.
+Fields: review_id, order_id, review_score, review_comment_title, review_comment_message, review_creation_date, review_answer_timestamp, automated_response, response_sentiment, response_confidence.
+3. Customer Churn Prediction
+The churn prediction mechanism identifies customers who are at a high risk of never buying from you again.
+
+How we define a "Churned" User (Method/Formula):
+
+Only customers who have made at least 2 orders are evaluated.
+The system calculates the days_since_last_order by subtracting the user's last order date from the most recent order date in the entire dataset.
+The Formula: If days_since_last_order > 90 days (CHURN_THRESHOLD_DAYS), the customer is marked as churned (Target = 1). Otherwise, they are active (Target = 0).
+Dataset Manipulation & Feature Engineering: The models/data_preparation.py script merges multiple CSVs (customers, orders, items, payments, products, reviews) and extracts 49 calculated features for the ML model over 5 categories:
+
+Behavioral (9): e.g., total_orders, total_revenue, avg_order_value, customer_lifetime_days, total_items, avg_review_score.
+Temporal (5): e.g., preferred_shopping_hour, preferred_shopping_day, is_weekend_shopper, order_month_diversity.
+Product (5): e.g., category_diversity, avg_product_price, price_range_preference.
+Review Engagement (3): e.g., review_submission_rate, has_comment_rate, avg_review_length.
+Geographic: The customer_state is one-hot encoded (converted to multiple binary columns).
+How we Predict Churn (Model Training):
+
+The dataset feature values are standardized using StandardScaler.
+Because there are fewer churned users than active users, it uses SMOTE (Synthetic Minority Over-sampling Technique) to artificially balance the classes so the model doesn't become biased.
+The pipeline (model_training.py) trains 4 models: Logistic Regression, Random Forest, XGBoost, and LightGBM.
+The model with the highest AUC-ROC score is selected, saved as best_model.pkl, and used by your backend to predict the churn_risk_level and churn_confidence on the User table.
+4. Natural Language Processing (NLP)
+The NLP service (ml-service/nlp_service.py) is used to automatically generate personalized responses to customer reviews.
+
+How it Works & What it Takes:
+
+The Model: It uses Hugging Face's transformers library running in PyTorch with a fine-tuned DistilBERT model (distilbert-base-uncased-finetuned-sst-2-english).
+Sentiment Analysis Layer:
+It first looks at the star rating (4-5 = positive, 3 = neutral, 1-2 = negative).
+If the user wrote a text review, the text is fed into the DistilBERT model. If the ML model is >90% confident that the text contradicts the star rating (e.g. 5 stars but words like "terrible"), it safely categorizes the sentiment as "neutral" (a mixed signal).
+Keyword Extraction: The text is scanned for contextual topics: shipping, quality, service, price, or packaging.
+Response Generation Output: It selects a random text template based on the evaluated sentiment. It then substitutes {product} with the actual product name, and injects context-specific empathetic additions depending on the keywords found (e.g., if negative and "shipping" was found, it adds: "We'll work on improving our delivery times."). This is saved under automated_response in the Review table.
+Let me know if you would like to zoom in on any specific part of this architecture, tweak the models, or expand the dataset features!
+

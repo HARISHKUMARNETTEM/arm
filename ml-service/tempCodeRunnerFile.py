@@ -1,0 +1,1 @@
+    print("✓ NLP Review Response Generator initialized successfully")
